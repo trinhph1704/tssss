@@ -7,9 +7,16 @@ import { LoginForm } from '@/pages/login'
 function RootLayoutInner() {
   const { currentUser, loading } = useAuth()
   const router = useRouterState()
+  const path = router.location.pathname
 
-  // Allow unauthenticated access to any route starting with /repair
-  if (router.location.pathname.startsWith('/repair')) {
+  const isPublicRoute =
+    path === '/' ||
+    path.startsWith('/repair') ||
+    path.startsWith('/suachua') ||
+    path.startsWith('/about') ||
+    path.startsWith('/login')
+
+  if (isPublicRoute) {
     return <Outlet />
   }
 
